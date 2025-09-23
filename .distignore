@@ -1,0 +1,25 @@
+# Exclude development and CI files from the release zip
+/.git
+/.github
+/.vscode
+/.idea
+
+# Node/composer (not used now, but safe to exclude if added later)
+node_modules/
+vendor/
+
+# Editor/OS files
+.DS_Store
+Thumbs.db
+*.log
+
+# Project docs not required for distribution
+MODEL_CONTEXT.md
+Changelog.txt
+
+# Git attributes/ignores
+.gitattributes
+.gitignore
+
+# Keep WordPress readme
+# readme.txt (keep)
