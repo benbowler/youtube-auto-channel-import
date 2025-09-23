@@ -1,0 +1,18 @@
+Changelog
+=========
+
+Version 1.0.0 – 2025-09-23
+- Initial release for WordPress.org
+- Add channels by Channel ID (UC…)
+- Per-channel “Import From” date to selectively import historical videos
+- Hourly WP-Cron import with manual “Run Now” action
+- Map fields: title → post title, description → post content, thumbnail → featured image
+- Responsive iframe video embed with portrait/landscape handling
+- Optional: strip hashtags from titles and add as post tags
+- Per-channel category assignment
+- Default author selection (falls back to current user)
+- Duplicate prevention via _yaci_video_id post meta
+- Featured image sideload from YouTube thumbnail
+- Admin status: last run success/failure timestamp and import count
+- Per-channel total imported count shown in settings
+- Post publish date set to match the YouTube video’s published date
