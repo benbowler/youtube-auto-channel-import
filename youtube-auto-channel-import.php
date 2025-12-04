@@ -1,11 +1,13 @@
 <?php
 /**
  * Plugin Name: YouTube Auto Channel Import
- * Plugin URI: https://example.com/
- * Description: Automatically imports new YouTube videos from specified channels and publishes them as posts **without requiring an API key**.
- * Version: 1.0.0
+ * Plugin URI: https://github.com/benbowler/youtube-importer
+ * Description: Automatically imports new YouTube videos from specified channels and publishes them as posts without requiring an API key.
+ * Version: 1.0.2
  * Author: YouTube Auto Channel Import
- * Text Domain: youtube-auto-channel-import
+ * License: GPL-2.0-or-later
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
+ * Text Domain: youtube-importer
  * Domain Path: /languages
  */
 
@@ -13,8 +15,8 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('YACI_VERSION', '1.0.0');
-define('YACI_SLUG', 'youtube-auto-channel-import');
+define('YACI_VERSION', '1.0.2');
+define('YACI_SLUG', 'youtube-importer');
 define('YACI_OPTION_KEY', 'yaci_options');
 define('YACI_CRON_HOOK', 'yaci_cron_import');
 define('YACI_PLUGIN_FILE', __FILE__);
@@ -91,9 +93,6 @@ register_deactivation_hook(__FILE__, function () {
 });
 
 add_action('plugins_loaded', function () {
-    // Load translations if needed
-    load_plugin_textdomain('youtube-auto-channel-import', false, dirname(plugin_basename(__FILE__)) . '/languages/');
-
     // Includes
     require_once YACI_PLUGIN_DIR . 'includes/ChannelResolver.php';
     require_once YACI_PLUGIN_DIR . 'includes/Importer.php';

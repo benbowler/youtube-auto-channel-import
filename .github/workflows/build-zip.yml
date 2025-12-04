@@ -29,6 +29,6 @@ jobs:
       - name: Generate plugin zip
         uses: 10up/action-wordpress-plugin-build-zip@stable
         env:
-          SLUG: youtube-auto-channel-import
+          SLUG: youtube-importer
         with:
           retention-days: 7

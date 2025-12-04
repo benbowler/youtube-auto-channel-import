@@ -34,7 +34,7 @@ class YACI_Importer
     public function run_manual_import()
     {
         if (!current_user_can('manage_options')) {
-            wp_die(__('You do not have permission to run imports.', 'youtube-auto-channel-import'));
+            wp_die(esc_html__('You do not have permission to run imports.', 'youtube-importer'));
         }
         check_admin_referer('yaci_run_import');
 
@@ -203,9 +203,9 @@ class YACI_Importer
                 $is_portrait = true;
             }
 
-            // Fallback thumbnail using videoId if none in feed
-            if (empty($thumbnail_url) && $video_id) {
-                $thumbnail_url = sprintf('https://i.ytimg.com/vi/%s/hqdefault.jpg', rawurlencode($video_id));
+            // Always use maxresdefault for best quality (1280x720), ignoring the low-res feed thumbnail
+            if ($video_id) {
+                $thumbnail_url = sprintf('https://i.ytimg.com/vi/%s/maxresdefault.jpg', rawurlencode($video_id));
             }
 
             // Build watch URL
@@ -318,20 +318,44 @@ class YACI_Importer
 
     private function compose_post_content($video_id, $description, $is_portrait)
     {
-        // Responsive wrapper using intrinsic ratio technique; adjusts for portrait vs landscape.
-        $ratio = $is_portrait ? 177.7778 : 56.25; // 9/16 ~= 177.7778%, 16/9 = 56.25%
-        $embed_url = 'https://www.youtube.com/embed/' . rawurlencode($video_id) . '?rel=0&modestbranding=1&playsinline=1';
+        // Build YouTube watch URL for embed block
+        $watch_url = 'https://www.youtube.com/watch?v=' . rawurlencode($video_id);
 
-        $embed_html = '<div class="yaci-embed" style="position:relative;width:100%;max-width:100%;padding-top:' . esc_attr(number_format($ratio, 4, '.', '')) . '%;">'
-            . '<iframe src="' . esc_url($embed_url) . '"'
-            . ' allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"'
-            . ' allowfullscreen'
-            . ' style="position:absolute;inset:0;border:0;width:100%;height:100%;"></iframe>'
-            . '</div>';
+        // Use appropriate aspect ratio class for portrait (Shorts) vs landscape videos
+        $aspect_class = $is_portrait ? 'wp-embed-aspect-9-16' : 'wp-embed-aspect-16-9';
 
-        // Description as plain text, preserved paragraphs
-        $desc = wpautop(esc_html($description));
-        return $embed_html . "\n\n" . $desc;
+        // Build WordPress YouTube Embed block
+        $block_attrs = wp_json_encode(array(
+            'url'              => $watch_url,
+            'type'             => 'video',
+            'providerNameSlug' => 'youtube',
+            'responsive'       => true,
+            'className'        => $aspect_class . ' wp-has-aspect-ratio',
+        ));
+
+        $embed_block = '<!-- wp:embed ' . $block_attrs . ' -->' . "\n"
+            . '<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube ' . esc_attr($aspect_class) . ' wp-has-aspect-ratio">'
+            . '<div class="wp-block-embed__wrapper">' . "\n"
+            . esc_url($watch_url) . "\n"
+            . '</div></figure>' . "\n"
+            . '<!-- /wp:embed -->';
+
+        $content = $embed_block;
+
+        // Add description as paragraph blocks if present
+        if (!empty(trim($description))) {
+            $paragraphs = preg_split('/\n{2,}/', trim($description));
+            foreach ($paragraphs as $para) {
+                $para = trim($para);
+                if (!empty($para)) {
+                    $content .= "\n\n" . '<!-- wp:paragraph -->' . "\n"
+                        . '<p>' . esc_html($para) . '</p>' . "\n"
+                        . '<!-- /wp:paragraph -->';
+                }
+            }
+        }
+
+        return $content;
     }
 
     private function strip_hashtags_and_collect_tags($title, $strip)
@@ -396,10 +420,34 @@ class YACI_Importer
             require_once ABSPATH . 'wp-admin/includes/file.php';
             require_once ABSPATH . 'wp-admin/includes/media.php';
         }
-        // Use core helper to sideload and get attachment ID
-        $attach_id = media_sideload_image($image_url, $post_id, $title, 'id');
-        if (!is_wp_error($attach_id) && $attach_id) {
-            set_post_thumbnail($post_id, (int)$attach_id);
+
+        // Try the provided URL first (maxresdefault), then fall back to lower resolutions
+        $urls_to_try = array($image_url);
+
+        // If this is a YouTube thumbnail URL, add fallbacks for lower resolutions
+        if (preg_match('#https?://i\.ytimg\.com/vi/([^/]+)/maxresdefault\.jpg#', $image_url, $matches)) {
+            $video_id = $matches[1];
+            $urls_to_try[] = sprintf('https://i.ytimg.com/vi/%s/sddefault.jpg', $video_id);     // 640x480
+            $urls_to_try[] = sprintf('https://i.ytimg.com/vi/%s/hqdefault.jpg', $video_id);     // 480x360
+        }
+
+        foreach ($urls_to_try as $url) {
+            // Check if the thumbnail exists before attempting to sideload
+            $response = wp_remote_head($url, array('timeout' => 5));
+            if (is_wp_error($response)) {
+                continue;
+            }
+            $code = wp_remote_retrieve_response_code($response);
+            if ($code !== 200) {
+                continue;
+            }
+
+            // Use core helper to sideload and get attachment ID
+            $attach_id = media_sideload_image($url, $post_id, $title, 'id');
+            if (!is_wp_error($attach_id) && $attach_id) {
+                set_post_thumbnail($post_id, (int)$attach_id);
+                return;
+            }
         }
     }
 }

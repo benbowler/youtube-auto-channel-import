@@ -17,7 +17,7 @@ class YACI_ChannelResolver
         $url = trim((string)$input_url);
 
         if ($url === '') {
-            return new \WP_Error('yaci_empty_url', __('Empty URL provided', 'youtube-auto-channel-import'));
+            return new \WP_Error('yaci_empty_url', esc_html__('Empty URL provided', 'youtube-importer'));
         }
 
         // Ensure scheme
@@ -38,7 +38,7 @@ class YACI_ChannelResolver
         }
 
         if (!$cid) {
-            return new \WP_Error('yaci_channel_not_found', __('Unable to resolve channel ID from the provided URL.', 'youtube-auto-channel-import'));
+            return new \WP_Error('yaci_channel_not_found', esc_html__('Unable to resolve channel ID from the provided URL.', 'youtube-importer'));
         }
 
         $feed_url = self::build_feed_url($cid);
@@ -87,7 +87,8 @@ class YACI_ChannelResolver
         }
         $code = wp_remote_retrieve_response_code($response);
         if ($code < 200 || $code >= 300) {
-            return new \WP_Error('yaci_http_error', sprintf(__('Failed to fetch channel page (HTTP %d)', 'youtube-auto-channel-import'), (int)$code));
+            /* translators: %d: HTTP response code */
+            return new \WP_Error('yaci_http_error', sprintf(esc_html__('Failed to fetch channel page (HTTP %d)', 'youtube-importer'), (int)$code));
         }
         return $response;
     }

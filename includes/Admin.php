@@ -30,8 +30,8 @@ class YACI_Admin
     public function register_menu()
     {
         add_options_page(
-            __('YouTube Auto Channel Import', 'youtube-auto-channel-import'),
-            __('YouTube Auto Channel Import', 'youtube-auto-channel-import'),
+            __('YouTube Auto Channel Import', 'youtube-importer'),
+            __('YouTube Auto Channel Import', 'youtube-importer'),
             'manage_options',
             'yaci_settings',
             [$this, 'render_settings_page']
@@ -41,7 +41,7 @@ class YACI_Admin
     public function render_settings_page()
     {
         if (!current_user_can('manage_options')) {
-            wp_die(__('You do not have permission to access this page.', 'youtube-auto-channel-import'));
+            wp_die(esc_html__('You do not have permission to access this page.', 'youtube-importer'));
         }
 
         $opts = yaci_get_options();
@@ -51,12 +51,12 @@ class YACI_Admin
 
         ?>
         <div class="wrap">
-            <h1><?php esc_html_e('YouTube Auto Channel Import', 'youtube-auto-channel-import'); ?></h1>
+            <h1><?php esc_html_e('YouTube Auto Channel Import', 'youtube-importer'); ?></h1>
 
             <?php $this->render_status_box(); ?>
             <?php $this->render_manual_run_box(); ?>
 
-            <h2><?php esc_html_e('Add Channel', 'youtube-auto-channel-import'); ?></h2>
+            <h2><?php esc_html_e('Add Channel', 'youtube-importer'); ?></h2>
             <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
                 <?php wp_nonce_field('yaci_add_channel'); ?>
                 <input type="hidden" name="action" value="yaci_add_channel" />
@@ -64,7 +64,7 @@ class YACI_Admin
                     <tbody>
                     <tr>
                         <th scope="row">
-                            <label for="yaci_channel_id"><?php esc_html_e('Channel ID', 'youtube-auto-channel-import'); ?></label>
+                            <label for="yaci_channel_id"><?php esc_html_e('Channel ID', 'youtube-importer'); ?></label>
                         </th>
                         <td>
                             <input type="text" class="regular-text" id="yaci_channel_id" name="channel_id" placeholder="UCxxxxxxxxxxxxxxxxxxxxxx" required pattern="^UC[0-9A-Za-z_-]+$" />
@@ -72,7 +72,7 @@ class YACI_Admin
                                 <?php
                                 printf(
                                     /* translators: 1: URL to YouTube account advanced page */
-                                    esc_html__('Find your Channel ID at %s. Paste the ID starting with "UC".', 'youtube-auto-channel-import'),
+                                    esc_html__('Find your Channel ID at %s. Paste the ID starting with "UC".', 'youtube-importer'),
                                     '<a href="' . esc_url('https://www.youtube.com/account_advanced') . '" target="_blank" rel="noopener noreferrer">youtube.com/account_advanced</a>'
                                 );
                                 ?>
@@ -81,43 +81,43 @@ class YACI_Admin
                     </tr>
                     <tr>
                         <th scope="row">
-                            <label for="yaci_add_category"><?php esc_html_e('Assign Category (optional)', 'youtube-auto-channel-import'); ?></label>
+                            <label for="yaci_add_category"><?php esc_html_e('Assign Category (optional)', 'youtube-importer'); ?></label>
                         </th>
                         <td>
                             <?php $this->render_category_dropdown('add_category_id', 0, ['id' => 'yaci_add_category']); ?>
-                            <p class="description"><?php esc_html_e('You can change per-channel category anytime below.', 'youtube-auto-channel-import'); ?></p>
+                            <p class="description"><?php esc_html_e('You can change per-channel category anytime below.', 'youtube-importer'); ?></p>
                         </td>
                     </tr>
                     <tr>
                         <th scope="row">
-                            <label for="yaci_import_from"><?php esc_html_e('Import From (optional)', 'youtube-auto-channel-import'); ?></label>
+                            <label for="yaci_import_from"><?php esc_html_e('Import From (optional)', 'youtube-importer'); ?></label>
                         </th>
                         <td>
                             <input type="date" id="yaci_import_from" name="import_from" />
-                            <p class="description"><?php esc_html_e('Only import videos published on or after this date. If left empty, defaults to the date you add this channel.', 'youtube-auto-channel-import'); ?></p>
+                            <p class="description"><?php esc_html_e('Only import videos published on or after this date. If left empty, defaults to the date you add this channel.', 'youtube-importer'); ?></p>
                         </td>
                     </tr>
                     </tbody>
                 </table>
-                <?php submit_button(__('Add Channel', 'youtube-auto-channel-import')); ?>
+                <?php submit_button(esc_html__('Add Channel', 'youtube-importer')); ?>
             </form>
 
             <hr/>
 
-            <h2><?php esc_html_e('Channels', 'youtube-auto-channel-import'); ?></h2>
+            <h2><?php esc_html_e('Channels', 'youtube-importer'); ?></h2>
             <?php if (empty($channels)) : ?>
-                <p><?php esc_html_e('No channels added yet.', 'youtube-auto-channel-import'); ?></p>
+                <p><?php esc_html_e('No channels added yet.', 'youtube-importer'); ?></p>
             <?php else: ?>
                 <table class="widefat striped">
                     <thead>
                     <tr>
-                        <th><?php esc_html_e('Channel URL', 'youtube-auto-channel-import'); ?></th>
-                        <th><?php esc_html_e('Channel ID', 'youtube-auto-channel-import'); ?></th>
-                        <th><?php esc_html_e('Feed URL', 'youtube-auto-channel-import'); ?></th>
-                        <th><?php esc_html_e('Imported', 'youtube-auto-channel-import'); ?></th>
-                        <th><?php esc_html_e('Added At', 'youtube-auto-channel-import'); ?></th>
-                        <th><?php esc_html_e('Category / Import From', 'youtube-auto-channel-import'); ?></th>
-                        <th><?php esc_html_e('Actions', 'youtube-auto-channel-import'); ?></th>
+                        <th><?php esc_html_e('Channel URL', 'youtube-importer'); ?></th>
+                        <th><?php esc_html_e('Channel ID', 'youtube-importer'); ?></th>
+                        <th><?php esc_html_e('Feed URL', 'youtube-importer'); ?></th>
+                        <th><?php esc_html_e('Imported', 'youtube-importer'); ?></th>
+                        <th><?php esc_html_e('Added At', 'youtube-importer'); ?></th>
+                        <th><?php esc_html_e('Category / Import From', 'youtube-importer'); ?></th>
+                        <th><?php esc_html_e('Actions', 'youtube-importer'); ?></th>
                     </tr>
                     </thead>
                     <tbody>
@@ -150,7 +150,7 @@ class YACI_Admin
                                     -
                                 <?php endif; ?>
                             </td>
-                            <td><?php echo esc_html( number_format_i18n( (int) $this->get_import_count_for_channel($channel_id) ) ); ?></td>
+                            <td><?php echo esc_html( number_format_i18n( (int) $this->get_import_count_for_channel($channel_id) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></td>
                             <td><?php echo esc_html($added_str); ?></td>
                             <td>
                                 <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
@@ -159,24 +159,24 @@ class YACI_Admin
                                     <input type="hidden" name="channel_id" value="<?php echo esc_attr($channel_id); ?>" />
 
                                     <div>
-                                        <label style="display:block; font-weight:600; margin-bottom:2px;"><?php esc_html_e('Category', 'youtube-auto-channel-import'); ?></label>
+                                        <label style="display:block; font-weight:600; margin-bottom:2px;"><?php esc_html_e('Category', 'youtube-importer'); ?></label>
                                         <?php $this->render_category_dropdown('category_id', $category_id); ?>
                                     </div>
 
                                     <div>
-                                        <label for="yaci_import_from_<?php echo esc_attr($channel_id); ?>" style="display:block; font-weight:600; margin-bottom:2px;"><?php esc_html_e('Import From', 'youtube-auto-channel-import'); ?></label>
+                                        <label for="yaci_import_from_<?php echo esc_attr($channel_id); ?>" style="display:block; font-weight:600; margin-bottom:2px;"><?php esc_html_e('Import From', 'youtube-importer'); ?></label>
                                         <input type="date" id="yaci_import_from_<?php echo esc_attr($channel_id); ?>" name="import_from" value="<?php echo esc_attr($import_from_value); ?>" />
                                     </div>
 
-                                    <?php submit_button(__('Update', 'youtube-auto-channel-import'), 'secondary', 'submit', false); ?>
+                                    <?php submit_button(esc_html__('Update', 'youtube-importer'), 'secondary', 'submit', false); ?>
                                 </form>
                             </td>
                             <td>
-                                <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" onsubmit="return confirm('<?php echo esc_js(__('Remove this channel?', 'youtube-auto-channel-import')); ?>');">
+                                <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" onsubmit="return confirm('<?php echo esc_js(__('Remove this channel?', 'youtube-importer')); ?>');">
                                     <?php wp_nonce_field('yaci_remove_channel'); ?>
                                     <input type="hidden" name="action" value="yaci_remove_channel" />
                                     <input type="hidden" name="channel_id" value="<?php echo esc_attr($channel_id); ?>" />
-                                    <?php submit_button(__('Remove', 'youtube-auto-channel-import'), 'delete', 'submit', false); ?>
+                                    <?php submit_button(esc_html__('Remove', 'youtube-importer'), 'delete', 'submit', false); ?>
                                 </form>
                             </td>
                         </tr>
@@ -187,7 +187,7 @@ class YACI_Admin
 
             <hr/>
 
-            <h2><?php esc_html_e('Global Settings', 'youtube-auto-channel-import'); ?></h2>
+            <h2><?php esc_html_e('Global Settings', 'youtube-importer'); ?></h2>
             <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
                 <?php wp_nonce_field('yaci_save_settings'); ?>
                 <input type="hidden" name="action" value="yaci_save_settings" />
@@ -195,27 +195,27 @@ class YACI_Admin
                     <tbody>
                     <tr>
                         <th scope="row">
-                            <label for="yaci_default_author"><?php esc_html_e('Default Author', 'youtube-auto-channel-import'); ?></label>
+                            <label for="yaci_default_author"><?php esc_html_e('Default Author', 'youtube-importer'); ?></label>
                         </th>
                         <td>
                             <?php $this->render_author_dropdown('default_author_id', $default_author_id, ['id' => 'yaci_default_author']); ?>
-                            <p class="description"><?php esc_html_e('If set to "Current user (default)", the importer will attribute posts to the user running the import.', 'youtube-auto-channel-import'); ?></p>
+                            <p class="description"><?php esc_html_e('If set to "Current user (default)", the importer will attribute posts to the user running the import.', 'youtube-importer'); ?></p>
                         </td>
                     </tr>
                     <tr>
                         <th scope="row">
-                            <label for="yaci_strip_hashtags"><?php esc_html_e('Strip hashtags to post tags', 'youtube-auto-channel-import'); ?></label>
+                            <label for="yaci_strip_hashtags"><?php esc_html_e('Strip hashtags to post tags', 'youtube-importer'); ?></label>
                         </th>
                         <td>
                             <label>
                                 <input type="checkbox" id="yaci_strip_hashtags" name="strip_hashtags" value="1" <?php checked($strip_hashtags, true); ?> />
-                                <?php esc_html_e('Remove #hashtags from titles and save them as post tags', 'youtube-auto-channel-import'); ?>
+                                <?php esc_html_e('Remove #hashtags from titles and save them as post tags', 'youtube-importer'); ?>
                             </label>
                         </td>
                     </tr>
                     </tbody>
                 </table>
-                <?php submit_button(__('Save Settings', 'youtube-auto-channel-import')); ?>
+                <?php submit_button(esc_html__('Save Settings', 'youtube-importer')); ?>
             </form>
         </div>
         <?php
@@ -228,9 +228,9 @@ class YACI_Admin
             <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" style="display:flex; gap:12px; align-items:center;">
                 <?php wp_nonce_field('yaci_run_import'); ?>
                 <input type="hidden" name="action" value="yaci_run_import_now" />
-                <strong><?php esc_html_e('Manual Import', 'youtube-auto-channel-import'); ?></strong>
-                <span><?php esc_html_e('Run the importer immediately (otherwise runs hourly via WP-Cron).', 'youtube-auto-channel-import'); ?></span>
-                <?php submit_button(__('Run Now', 'youtube-auto-channel-import'), 'primary', 'submit', false); ?>
+                <strong><?php esc_html_e('Manual Import', 'youtube-importer'); ?></strong>
+                <span><?php esc_html_e('Run the importer immediately (otherwise runs hourly via WP-Cron).', 'youtube-importer'); ?></span>
+                <?php submit_button(esc_html__('Run Now', 'youtube-importer'), 'primary', 'submit', false); ?>
             </form>
         </div>
         <?php
@@ -242,7 +242,7 @@ class YACI_Admin
         $last = isset($opts['last_run']) ? $opts['last_run'] : null;
 
         if (!$last || !is_array($last) || empty($last['at'])) {
-            echo '<div class="notice inline notice-warning" style="padding:12px;margin:10px 0 20px;"><p>' . esc_html__('No import runs recorded yet.', 'youtube-auto-channel-import') . '</p></div>';
+            echo '<div class="notice inline notice-warning" style="padding:12px;margin:10px 0 20px;"><p>' . esc_html__('No import runs recorded yet.', 'youtube-importer') . '</p></div>';
             return;
         }
 
@@ -253,17 +253,20 @@ class YACI_Admin
         $when  = date_i18n(get_option('date_format') . ' ' . get_option('time_format'), $ts);
 
         if ($ok) {
-            $msg_count = sprintf(_n('%d post imported.', '%d posts imported.', $count, 'youtube-auto-channel-import'), $count);
+            /* translators: %d: number of posts imported */
+            $msg_count = sprintf(_n('%d post imported.', '%d posts imported.', $count, 'youtube-importer'), $count);
             $msg = sprintf(
                 /* translators: 1: datetime, 2: count sentence */
-                __('Last run succeeded at %1$s. %2$s', 'youtube-auto-channel-import'),
+                __('Last run succeeded at %1$s. %2$s', 'youtube-importer'),
                 $when,
                 $msg_count
             );
             echo '<div class="notice inline notice-success" style="padding:12px;margin:10px 0 20px;"><p>' . esc_html($msg) . '</p></div>';
         } else {
-            $msg = sprintf(__('Last run failed at %s.', 'youtube-auto-channel-import'), $when);
-            $err = $error !== '' ? ' ' . sprintf(__('Error: %s', 'youtube-auto-channel-import'), $error) : '';
+            /* translators: %s: datetime string */
+            $msg = sprintf(esc_html__('Last run failed at %s.', 'youtube-importer'), $when);
+            /* translators: %s: error message */
+            $err = $error !== '' ? ' ' . sprintf(esc_html__('Error: %s', 'youtube-importer'), $error) : '';
             echo '<div class="notice inline notice-error" style="padding:12px;margin:10px 0 20px;"><p>' . esc_html($msg . $err) . '</p></div>';
         }
     }
@@ -274,17 +277,18 @@ class YACI_Admin
             return;
         }
 
-        $this->maybe_notice('yaci_added', __('Channel added.', 'youtube-auto-channel-import'));
-        $this->maybe_notice('yaci_exists', __('Channel already exists.', 'youtube-auto-channel-import'));
-        $this->maybe_notice('yaci_removed', __('Channel removed.', 'youtube-auto-channel-import'));
-        $this->maybe_notice('yaci_updated', __('Channel updated.', 'youtube-auto-channel-import'));
-        $this->maybe_notice('yaci_saved', __('Settings saved.', 'youtube-auto-channel-import'));
+        $this->maybe_notice('yaci_added', __('Channel added.', 'youtube-importer'));
+        $this->maybe_notice('yaci_exists', __('Channel already exists.', 'youtube-importer'));
+        $this->maybe_notice('yaci_removed', __('Channel removed.', 'youtube-importer'));
+        $this->maybe_notice('yaci_updated', __('Channel updated.', 'youtube-importer'));
+        $this->maybe_notice('yaci_saved', __('Settings saved.', 'youtube-importer'));
 
         if (isset($_GET['yaci_import']) && $_GET['yaci_import'] === 'done') {
             $count = isset($_GET['count']) ? intval($_GET['count']) : 0;
             printf(
                 '<div class="notice notice-success is-dismissible"><p>%s</p></div>',
-                esc_html(sprintf(_n('%d post imported.', '%d posts imported.', $count, 'youtube-auto-channel-import'), $count))
+                /* translators: %d: number of posts imported */
+                esc_html(sprintf(_n('%d post imported.', '%d posts imported.', $count, 'youtube-importer'), $count))
             );
         }
 
@@ -304,7 +308,7 @@ class YACI_Admin
     public function handle_add_channel()
     {
         if (!current_user_can('manage_options')) {
-            wp_die(__('Insufficient permissions.', 'youtube-auto-channel-import'));
+            wp_die(esc_html__('Insufficient permissions.', 'youtube-importer'));
         }
         check_admin_referer('yaci_add_channel');
 
@@ -313,7 +317,7 @@ class YACI_Admin
         $import_from_raw = isset($_POST['import_from']) ? sanitize_text_field(wp_unslash($_POST['import_from'])) : '';
 
         if ($channel_id === '' || !preg_match('/^UC[0-9A-Za-z_-]+$/', $channel_id)) {
-            $this->redirect_settings(['yaci_err' => rawurlencode(__('Please provide a valid Channel ID starting with "UC".', 'youtube-auto-channel-import'))]);
+            $this->redirect_settings(['yaci_err' => rawurlencode(__('Please provide a valid Channel ID starting with "UC".', 'youtube-importer'))]);
         }
 
         // Compute feed URL directly from channel id; also store a canonical channel URL for display
@@ -355,7 +359,7 @@ class YACI_Admin
     public function handle_update_channel()
     {
         if (!current_user_can('manage_options')) {
-            wp_die(__('Insufficient permissions.', 'youtube-auto-channel-import'));
+            wp_die(esc_html__('Insufficient permissions.', 'youtube-importer'));
         }
         check_admin_referer('yaci_update_channel');
 
@@ -364,7 +368,7 @@ class YACI_Admin
         $import_from_raw = isset($_POST['import_from']) ? sanitize_text_field(wp_unslash($_POST['import_from'])) : '';
 
         if ($channel_id === '') {
-            $this->redirect_settings(['yaci_err' => rawurlencode(__('Missing channel ID.', 'youtube-auto-channel-import'))]);
+            $this->redirect_settings(['yaci_err' => rawurlencode(__('Missing channel ID.', 'youtube-importer'))]);
         }
 
         $opts = yaci_get_options();
@@ -392,21 +396,21 @@ class YACI_Admin
             yaci_update_options($opts);
             $this->redirect_settings(['yaci_updated' => 1]);
         } else {
-            $this->redirect_settings(['yaci_err' => rawurlencode(__('Channel not found.', 'youtube-auto-channel-import'))]);
+            $this->redirect_settings(['yaci_err' => rawurlencode(__('Channel not found.', 'youtube-importer'))]);
         }
     }
 
     public function handle_remove_channel()
     {
         if (!current_user_can('manage_options')) {
-            wp_die(__('Insufficient permissions.', 'youtube-auto-channel-import'));
+            wp_die(esc_html__('Insufficient permissions.', 'youtube-importer'));
         }
         check_admin_referer('yaci_remove_channel');
 
         $channel_id = isset($_POST['channel_id']) ? sanitize_text_field(wp_unslash($_POST['channel_id'])) : '';
 
         if ($channel_id === '') {
-            $this->redirect_settings(['yaci_err' => rawurlencode(__('Missing channel ID.', 'youtube-auto-channel-import'))]);
+            $this->redirect_settings(['yaci_err' => rawurlencode(__('Missing channel ID.', 'youtube-importer'))]);
         }
 
         $opts = yaci_get_options();
@@ -427,14 +431,14 @@ class YACI_Admin
             yaci_update_options($opts);
             $this->redirect_settings(['yaci_removed' => 1]);
         } else {
-            $this->redirect_settings(['yaci_err' => rawurlencode(__('Channel not found.', 'youtube-auto-channel-import'))]);
+            $this->redirect_settings(['yaci_err' => rawurlencode(__('Channel not found.', 'youtube-importer'))]);
         }
     }
 
     public function handle_save_settings()
     {
         if (!current_user_can('manage_options')) {
-            wp_die(__('Insufficient permissions.', 'youtube-auto-channel-import'));
+            wp_die(esc_html__('Insufficient permissions.', 'youtube-importer'));
         }
         check_admin_referer('yaci_save_settings');
 
@@ -458,7 +462,7 @@ class YACI_Admin
         }
 
         $args = [
-            'show_option_none' => __('— None —', 'youtube-auto-channel-import'),
+            'show_option_none' => __('— None —', 'youtube-importer'),
             'option_none_value' => '0',
             'hide_empty' => false,
             'hierarchical' => true,
@@ -490,8 +494,8 @@ class YACI_Admin
             $attr_html .= ' ' . esc_attr($k) . '="' . esc_attr($v) . '"';
         }
 
-        echo '<select name="' . esc_attr($name) . '"' . $attr_html . '>';
-        echo '<option value="0"' . selected($selected, 0, false) . '>' . esc_html__('Current user (default)', 'youtube-auto-channel-import') . '</option>';
+        echo '<select name="' . esc_attr($name) . '"' . $attr_html . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+        echo '<option value="0"' . selected($selected, 0, false) . '>' . esc_html__('Current user (default)', 'youtube-importer') . '</option>';
         foreach ($users as $u) {
             $id = (int)$u->ID;
             $label = $u->display_name . ' (#' . $id . ')';

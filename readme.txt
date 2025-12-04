@@ -5,7 +5,7 @@ Tags: youtube, videos, import, auto publish, rss, embed, channel
 Requires at least: 5.8
 Tested up to: 6.6
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Automatically import new YouTube videos from specified channel IDs and publish them as posts with responsive embeds.
@@ -75,6 +75,15 @@ Yes, there’s a “Run Now” button on the settings page. Otherwise it runs ho
 3. Example imported post with responsive video embed and featured image
 
 == Changelog ==
+= 1.0.2 =
+- Improved thumbnail quality: now imports maxresdefault (1280×720) instead of hqdefault (480×360)
+- Added intelligent fallback to lower resolutions if max resolution unavailable
+
+= 1.0.1 =
+- Changed video embed from custom iframe to native WordPress YouTube Embed block
+- Improved Gutenberg editor compatibility for imported posts
+- Description text now uses proper paragraph blocks
+
 = 1.0.0 =
 - Initial release
 - Channel ID input with direct feed resolution
@@ -87,5 +96,11 @@ Yes, there’s a “Run Now” button on the settings page. Otherwise it runs ho
 - Admin status: last run and per‑channel import counts
 
 == Upgrade Notice ==
+= 1.0.2 =
+Featured images now use higher resolution YouTube thumbnails (1280×720).
+
+= 1.0.1 =
+Video embeds now use native WordPress YouTube Embed blocks for better editor compatibility.
+
 = 1.0.0 =
 Initial release.
