@@ -23,33 +23,22 @@ jobs:
           VERSION=$(grep -m1 "Version:" youtube-auto-channel-import.php | sed 's/.*Version: *//' | tr -d ' ')
           echo "version=$VERSION" >> $GITHUB_OUTPUT
 
-      - name: Create plugin zip
+      - name: Prepare plugin files
         run: |
-          # Create build directory
-          BUILD_DIR="youtube-importer"
-          mkdir -p "$BUILD_DIR"
+          # Create nested build structure
+          mkdir -p build/youtube-importer
           
-          # Copy plugin files
-          cp youtube-auto-channel-import.php "$BUILD_DIR/"
-          cp uninstall.php "$BUILD_DIR/"
-          cp readme.txt "$BUILD_DIR/"
-          cp Changelog.txt "$BUILD_DIR/"
-          cp -r includes "$BUILD_DIR/"
-          cp -r languages "$BUILD_DIR/"
-          
-          # Show structure for debugging
-          echo "=== ZIP Contents ==="
-          find "$BUILD_DIR" -type f
-          
-          # Create zip
-          zip -r "youtube-importer-${{ steps.version.outputs.version }}.zip" "$BUILD_DIR"
-          
-          # Cleanup
-          rm -rf "$BUILD_DIR"
+          # Copy plugin files into the nested folder
+          cp youtube-auto-channel-import.php build/youtube-importer/
+          cp uninstall.php build/youtube-importer/
+          cp readme.txt build/youtube-importer/
+          cp Changelog.txt build/youtube-importer/
+          cp -r includes build/youtube-importer/
+          cp -r languages build/youtube-importer/
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: youtube-importer-${{ steps.version.outputs.version }}
-          path: youtube-importer-${{ steps.version.outputs.version }}.zip
+          path: build/
           retention-days: 7
